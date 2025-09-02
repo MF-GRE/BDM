@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Apresentação — BDM</title>
+<style>
+  :root{
+    --cartaz:#ffffff; --preto:#000; --verde:#007f3e; --amarelo:#ffcc29;
+    --azul:#2aa7df; --azul-esc:#145d86;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{min-height:100%; font-family:"Segoe UI", Roboto, Arial, sans-serif; background:#f3f6fa; color:#111;}
+
+  .slides{display:flex; flex-direction:column;}
+  .slide{width:100%; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:16px 0;}
+
+  /* Estrutura dos cartazes */
+  .cartaz, .cartaz-p1, .cartaz-info{
+    width:100%; max-width:1200px; background:#fff; color:#111; border-radius:16px;
+    box-shadow:0 18px 48px rgba(0,0,0,.14); padding:32px 20px calc(32px + 35px); margin:auto; position:relative;
+  }
+  .cartaz{text-align:center;}
+  .emblema{max-height:120px; margin-bottom:16px;}
+  .titulo{font-weight:700; font-size:clamp(20px,5vw,44px); margin:16px 0;}
+  .rodape{font-size:clamp(14px,2.5vw,18px); color:#111;}
+
+  /* faixas coloridas no fundo */
+  .faixas{position:absolute; left:0; right:0; bottom:0; display:flex; flex-direction:column;}
+  .faixa{width:100%}
+  .verde{height:12px; background:var(--verde)}
+  .preto1{height:3px; background:#000}
+  .branco{height:3px; background:#fff}
+  .preto2{height:3px; background:#000}
+  .amarelo{height:14px; background:#ffcc29}
+
+  /* Citação */
+  .cartaz-p1 .grade{display:grid; gap:24px; align-items:center; grid-template-columns:1fr 1fr;}
+  @media(max-width:800px){.cartaz-p1 .grade{grid-template-columns:1fr;}}
+  .cartaz-p1 img{max-width:100%; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,.2);}
+  .cartaz-p1 blockquote{font-style:italic; font-size:clamp(16px,3.8vw,22px); line-height:1.5; margin:12px 0;}
+
+  /* Informativo */
+  .pill{display:inline-block; background:var(--azul); color:#fff; font-weight:800; border-radius:999px; padding:6px 14px; font-size:clamp(14px,3.5vw,16px);}
+  .card{margin-top:16px; background:#fbfdff; border:1px solid #e8f4fb; border-radius:12px; padding:16px;}
+  .bullets{list-style:none; display:grid; gap:8px;}
+  .bullets li{padding-left:20px; position:relative; font-size:clamp(14px,3.5vw,18px); line-height:1.6;}
+  .bullets li::before{content:""; position:absolute; left:0; top:.5em; width:.6em; height:.6em; border-radius:50%; background:var(--azul);}
+  /* Faixas decorativas no rodapé de cada "página" */
+  .cartaz, .cartaz-p1, .cartaz-info{ position:relative; }
+  .cartaz::after, .cartaz-p1::after, .cartaz-info::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:35px;
+    background:
+      linear-gradient(to bottom,
+        #007f3e 0 40%,
+        #000 40% 52%,
+        #fff 52% 64%,
+        #000 64% 76%,
+        #ffcc29 76% 100%
+      );
+  }
+  /* Espaço extra para não sobrepor conteúdo às faixas */
+  .cartaz, .cartaz-p1, .cartaz-info{ padding-bottom: calc(32px + 35px); }
+
+  /* Botão grande e elegante para página dedicada ou slide-CTA */
+  .cta-row{ margin-top:24px; text-align:center; }
+  .cta-big{
+    display:inline-block; background:#ffcc29; color:#000; font-weight:900;
+    padding:18px 28px; border-radius:999px; border:2px solid #000; text-decoration:none;
+    font-size:clamp(18px,4.6vw,24px); box-shadow:0 18px 42px rgba(0,0,0,.22);
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .cta-big:hover{ transform:translateY(-2px); box-shadow:0 26px 56px rgba(0,0,0,.26); filter:brightness(1.03) }
+  .cta-big:active{ transform:none; box-shadow:0 12px 28px rgba(0,0,0,.2) }
+  /* Setas de navegação entre "páginas" (slides empilhados) */
+  .nav{position:fixed; inset:0; pointer-events:none}
+  .nav .arrow{
+    position:fixed; top:50%; transform:translateY(-50%);
+    width:56px; height:56px; border-radius:50%; display:grid; place-items:center;
+    font-size:22px; font-weight:900; background:rgba(0,0,0,.55); color:#fff;
+    border:1px solid rgba(255,255,255,.35); cursor:pointer; user-select:none;
+    pointer-events:auto; box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+  .nav .arrow:hover{background:rgba(0,0,0,.7)}
+  .nav .prev{left:12px}
+  .nav .next{right:12px}
+  @media (max-width: 640px){
+    .nav .arrow{width:48px; height:48px; font-size:20px}
+    .nav .prev{left:8px} .nav .next{right:8px}
+  }
+</style>
+</head>
+<body>
+<div class="slides">
+
+  <!-- SLIDE 1 -->
+  <section class="slide">
+    <div class="cartaz">
+      <main>
+        <img src="emblema.png" class="emblema" alt="Emblema"/>
+        <h1 class="top-linha1">REPÚBLICA DE MOÇAMBIQUE</h1>
+        <h2 class="top-linha2">MINISTÉRIO DAS FINANÇAS</h2>
+        <h1 class="titulo">Auscultação pública sobre a proposta de criação do Banco de Desenvolvimento de Moçambique</h1>
+        <div class="rodape" id="dataRodape"></div>
+      </main>
+      <div class="faixas"><div class="faixa verde"></div><div class="faixa preto1"></div><div class="faixa branco"></div><div class="faixa preto2"></div><div class="faixa amarelo"></div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="cartaz-p1">
+      <div class="grade">
+        <div class="foto"><img src="Daniel-Chapo-foto-oficial_imagefull.png" alt="Presidente Daniel Francisco Chapo"/></div>
+        <div>
+          <blockquote>Queremos um futuro onde o desenvolvimento seja acessível a todos. Por isso, vamos criar o <strong>Banco de Desenvolvimento de Moçambique</strong>, que terá a missão de estruturar, financiar e impulsionar projectos estratégicos para o progresso do nosso país.</blockquote>
+          <div class="assinatura">Daniel Chapo, em discurso de posse como Presidente da República</div>
+        </div>
+      </div>
+      <div class="faixas"><div class="faixa verde"></div><div class="faixa preto1"></div><div class="faixa branco"></div><div class="faixa preto2"></div><div class="faixa amarelo"></div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="cartaz-info">
+      <span class="pill">O que é um Banco de Desenvolvimento?</span>
+      <div class="card">
+        <ul class="bullets">
+          <li>Instituição financeira de longo prazo para mobilizar recursos e financiar <strong>projectos estruturantes</strong>.</li>
+          <li>O <strong>BDM</strong> actuará como catalisador de investimentos estratégicos com financiamento concessionado e suporte técnico.</li>
+        </ul>
+      </div>
+      <div class="faixas"><div class="faixa verde"></div><div class="faixa preto1"></div><div class="faixa branco"></div><div class="faixa preto2"></div><div class="faixa amarelo"></div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="cartaz-info">
+      <span class="pill">Qual a razão para a criação?</span>
+      <div class="card">
+        <ul class="bullets">
+          <li><strong>Riqueza de Recursos:</strong> abundantes mas pouco explorados.</li>
+          <li><strong>Potencial Estratégico:</strong> posição geográfica e diversidade económica únicas.</li>
+          <li><strong>Desafio Central:</strong> transformar potencial em progresso real e inclusivo.</li>
+        </ul>
+      </div>
+      <div class="faixas"><div class="faixa verde"></div><div class="faixa preto1"></div><div class="faixa branco"></div><div class="faixa preto2"></div><div class="faixa amarelo"></div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="cartaz-info">
+      <span class="pill">Diferenças face aos bancos comerciais</span>
+      <div class="card">
+        <ul class="bullets">
+          <li>Financiamento de <strong>longo prazo</strong> para sectores estratégicos.</li>
+          <li>Instrumentos diversificados: crédito concessionado, <strong>participação directa</strong>, garantias e assistência técnica.</li>
+          <li>Mandato de <strong>impacto</strong>: reduzir desigualdades e gerar emprego.</li>
+          <li>Bancos comerciais focam curto prazo e maximização de lucros.</li>
+        </ul>
+      </div>
+      <p style="margin-top:1.5rem; text-align:center">
+        <a href="participar.html"></a>
+      </p>
+      <div class="faixas"><div class="faixa verde"></div><div class="faixa preto1"></div><div class="faixa branco"></div><div class="faixa preto2"></div><div class="faixa amarelo"></div></div>
+    </div>
+  </section>
+
+  
+  <!-- SLIDE 6 — Página exclusiva do botão (linka para participar.html) -->
+  <section class="slide">
+    <div class="cartaz-info" style="text-align:center">
+      <h2 class="titulo" style="margin-top:0">Participe na Auscultação Pública</h2>
+      <p class="rodape" style="opacity:.85; margin:8px 0 18px">Deixe a sua opinião sobre a criação do Banco de Desenvolvimento.</p>
+      <div class="cta-row">
+        <a class="cta-big" href="https://forms.gle/5bffcRqN7ubsVK3C6">📋 Deixe a sua opinião</a>
+      </div>
+    </div> 
+  </section>
+
+
+<div class="nav" aria-hidden="false" role="navigation">
+  <button class="arrow prev" aria-label="Anterior" title="Página anterior">◀</button>
+  <button class="arrow next" aria-label="Seguinte" title="Página seguinte">▶</button>
+</div>
+
+<script>
+  const meses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  const d = new Date();
+  const rodapeEl = document.getElementById("dataRodape");
+  if (rodapeEl) {
+    rodapeEl.textContent = `Moçambique • ${d.getDate()} de ${meses[d.getMonth()]}, ${d.getFullYear()}`;
+  }
+  // ===== Navegação entre slides por setas/teclado =====
+  const slidesEls = Array.from(document.querySelectorAll('.slide'));
+  const btnPrev = document.querySelector('.nav .prev');
+  const btnNext = document.querySelector('.nav .next');
+  let currentIndex = 0;
+
+  // Observa qual slide está mais visível
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(ent => {
+      if(ent.isIntersecting){ currentIndex = slidesEls.indexOf(ent.target); }
+    });
+  }, { threshold: 0.6 });
+  slidesEls.forEach(s => io.observe(s));
+
+  function go(delta){
+    const next = Math.max(0, Math.min(slidesEls.length - 1, currentIndex + delta));
+    slidesEls[next].scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  btnPrev?.addEventListener('click', ()=>go(-1));
+  btnNext?.addEventListener('click', ()=>go(1));
+
+  // Teclado
+  window.addEventListener('keydown', (e)=>{
+    if (e.target.closest('input, textarea, select')) return;
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ go(-1); }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ go(1); }
+    if (e.key === 'Home'){ slidesEls[0].scrollIntoView({behavior:'smooth'}); }
+    if (e.key === 'End'){ slidesEls[slidesEls.length-1].scrollIntoView({behavior:'smooth'}); }
+  });
+</script>
+</body>
+</html>
+
+
+
